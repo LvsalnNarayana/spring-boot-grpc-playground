@@ -1,0 +1,167 @@
+{
+  "info": {
+    "name": "Orchestrator Service API",
+    "_postman_id": "c8a8a0c0-1234-4567-9999-orchestrator",
+    "description": "Collection for Parent Orchestrator Service (User + Record)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "userId", "value": "" },
+    { "key": "recordId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "User APIs",
+      "item": [
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"test_user\",\n  \"email\": \"test@test.com\",\n  \"firstName\": \"Narayana\",\n  \"lastName\": \"Dev\",\n  \"phoneNumber\": \"9999999999\",\n  \"roles\": [\"USER\"],\n  \"address\": {\n    \"addressLine1\": \"Street 1\",\n    \"addressLine2\": \"Street 2\",\n    \"city\": \"Hyderabad\",\n    \"state\": \"Telangana\",\n    \"country\": \"India\",\n    \"zipCode\": \"500001\"\n  }\n}"
+            },
+            "url": "{{baseUrl}}/user"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "let json = pm.response.json();",
+                  "pm.collectionVariables.set('userId', json.id);",
+                  "console.log('Saved userId:', json.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get User By Id",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/user/{{userId}}"
+          }
+        },
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/user"
+          }
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"updated_user\",\n  \"firstName\": \"Updated\",\n  \"lastName\": \"User\"\n}"
+            },
+            "url": "{{baseUrl}}/user/{{userId}}"
+          }
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/user/{{userId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Record APIs",
+      "item": [
+        {
+          "name": "Create Record",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\",\n  \"title\": \"Test Record\",\n  \"description\": \"Record created via orchestrator\"\n}"
+            },
+            "url": "{{baseUrl}}/record"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "let json = pm.response.json();",
+                  "pm.collectionVariables.set('recordId', json.id);",
+                  "console.log('Saved recordId:', json.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Record By Id",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/record/{{recordId}}"
+          }
+        },
+        {
+          "name": "Update Record",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated Record\",\n  \"description\": \"Updated description\"\n}"
+            },
+            "url": "{{baseUrl}}/record/{{recordId}}"
+          }
+        },
+        {
+          "name": "Delete Record",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/record/{{recordId}}"
+          }
+        },
+        {
+          "name": "Get Records By User",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/record?userId={{userId}}"
+          }
+        },
+        {
+          "name": "Like Record",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\"\n}"
+            },
+            "url": "{{baseUrl}}/record/{{recordId}}/like"
+          }
+        },
+        {
+          "name": "Unlike Record",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\"\n}"
+            },
+            "url": "{{baseUrl}}/record/{{recordId}}/unlike"
+          }
+        }
+      ]
+    }
+  ]
+}

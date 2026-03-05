@@ -1,0 +1,100 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.example.servicea.proto";
+option java_outer_classname = "UserServiceProto";
+
+package user;
+
+// ============================
+// Address Model
+// ============================
+
+message Address {
+  string addressLine1 = 1;
+  string addressLine2 = 2;
+  string city = 3;
+  string state = 4;
+  string country = 5;
+  string zipCode = 6;
+}
+
+// ============================
+// User Model
+// ============================
+
+message User {
+  string id = 1;
+  string username = 2;
+  string firstName = 3;
+  string lastName = 4;
+  string email = 5;
+  string phoneNumber = 6;
+
+  bool active = 7;
+
+  int64 createdAt = 8;
+  int64 updatedAt = 9;
+
+  Address address = 10;
+
+  repeated string roles = 11;
+}
+
+// ============================
+// Requests
+// ============================
+
+message GetUserRequest {
+  string id = 1;
+}
+
+message CreateUserRequest {
+  User user = 1;
+}
+
+message UpdateUserRequest {
+  string id = 1;
+  User user = 2;
+}
+
+message DeleteUserRequest {
+  string id = 1;
+}
+
+message GetUsersRequest {
+}
+
+// ============================
+// Response Wrappers
+// ============================
+
+message UserResponse {
+  User user = 1;
+  string message = 2;
+}
+message DeleteResponse {
+  string message = 1;
+}
+
+message UserListResponse {
+  repeated User users = 1;
+  string message = 2;
+}
+
+// ============================
+// Service Definition
+// ============================
+
+service UserService {
+
+  rpc GetUser (GetUserRequest) returns (UserResponse);
+
+  rpc CreateUser (CreateUserRequest) returns (UserResponse);
+
+  rpc UpdateUser (UpdateUserRequest) returns (UserResponse);
+
+  rpc DeleteUser (DeleteUserRequest) returns (DeleteResponse);
+
+  rpc GetUsers (GetUsersRequest) returns (UserListResponse);
+}
